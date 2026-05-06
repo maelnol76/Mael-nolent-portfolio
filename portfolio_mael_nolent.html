@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maël Nolent — E-Portfolio BUT CS VTD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1B4332;--green-mid:#2D6A4F;--green-light:#52B788;--cream:#FAF7F0;--cream-dark:#F0EBE0;--terra:#C05B3A;--terra-light:#E07E5F;--sand:#D9C8A9;--charcoal:#1A1A18;--muted:#6B6B5F}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(27,67,50,0.97);backdrop-filter:blur(12px);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;font-weight:700;letter-spacing:0.02em;text-decoration:none}
+.nav-logo span{color:var(--green-light)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--terra);color:#fff;padding:0.5rem 1.25rem;border-radius:4px;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--terra-light)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--green);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:64px}
+.hero-bg{position:absolute;inset:0;opacity:0.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30 Q30 0 60 30 Q30 60 0 30Z' fill='none' stroke='%23ffffff' stroke-width='0.5'/%3E%3C/svg%3E");background-size:60px 60px}
+.hero-inner{max-width:1200px;margin:0 auto;padding:4rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-tag{display:inline-block;background:rgba(82,183,136,0.2);border:1px solid rgba(82,183,136,0.4);color:var(--green-light);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:2px;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);color:#fff;font-weight:700;line-height:1.1;margin-bottom:1.2rem}
+.hero h1 em{font-style:italic;color:var(--green-light)}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:1.05rem;font-weight:300;line-height:1.8;margin-bottom:2.5rem;max-width:480px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--terra);color:#fff;padding:0.85rem 2rem;border-radius:4px;font-weight:600;font-size:0.9rem;letter-spacing:0.04em;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--terra-light);transform:translateY(-1px)}
+.btn-outline{border:1.5px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.8);padding:0.85rem 2rem;border-radius:4px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-outline:hover{border-color:rgba(255,255,255,0.7);color:#fff}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.avatar-ring{width:320px;height:320px;border-radius:50%;border:2px solid rgba(82,183,136,0.3);display:flex;align-items:center;justify-content:center;position:relative}
+.avatar-ring::before{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(82,183,136,0.15)}
+.avatar-inner{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--green-mid),var(--green-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:5.5rem;color:rgba(255,255,255,0.9);font-weight:700;overflow:hidden}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;font-weight:600;display:block}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em}
+
+/* SECTIONS */
+section{padding:6rem 3rem}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;line-height:1.2;margin-bottom:1.5rem;color:var(--green)}
+.section-lead{font-size:1.05rem;color:var(--muted);max-width:620px;line-height:1.9}
+
+/* ABOUT */
+#about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start;margin-top:4rem}
+.about-photo{border-radius:8px;background:var(--cream-dark);aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.5rem;overflow:hidden;position:relative;border:1px solid var(--sand)}
+.about-photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:8rem;color:var(--sand)}
+.photo-caption{position:relative;z-index:1;background:var(--green);color:#fff;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 1rem;border-radius:4px;text-align:center}
+.about-bio{font-size:1.08rem;line-height:1.9;color:var(--charcoal);margin-bottom:2rem}
+.about-bio p+p{margin-top:1rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tag{background:var(--cream-dark);border:1px solid var(--sand);color:var(--green-mid);font-size:0.78rem;font-weight:500;padding:0.35rem 0.85rem;border-radius:3px;letter-spacing:0.03em}
+.tag-terra{background:rgba(192,91,58,0.08);border-color:rgba(192,91,58,0.25);color:var(--terra)}
+
+/* PARCOURS */
+#parcours{background:var(--green);color:#fff}
+#parcours .section-title{color:#fff}
+#parcours .section-tag{color:var(--green-light)}
+.timeline{position:relative;margin-top:3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.15);transform:translateX(-50%)}
+.timeline-item{padding:0 2rem 3rem;position:relative}
+.timeline-item.left{text-align:right;padding-right:3rem}
+.timeline-item.right{padding-left:3rem}
+.timeline-item.left::after{content:'';position:absolute;right:-6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--green-light);border:2px solid var(--green)}
+.timeline-item.right::after{content:'';position:absolute;left:-6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--terra);border:2px solid var(--green)}
+.tl-date{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--green-light);font-weight:600;margin-bottom:0.4rem}
+.tl-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:0.3rem}
+.tl-sub{font-size:0.9rem;color:rgba(255,255,255,0.55);margin-bottom:0.5rem}
+.tl-desc{font-size:0.85rem;color:rgba(255,255,255,0.45);line-height:1.7}
+
+/* COMPETENCES */
+#competences{background:var(--cream-dark)}
+.comp-intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:4rem}
+.comp-cards{display:grid;gap:2px;border-radius:8px;overflow:hidden;border:1px solid var(--sand)}
+.comp-card{background:#fff;cursor:pointer;transition:all 0.25s}
+.comp-card:hover{background:var(--cream)}
+.comp-header{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 2rem}
+.comp-num{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;flex-shrink:0}
+.cn1{background:rgba(27,67,50,0.08);color:var(--green)}
+.cn2{background:rgba(27,67,50,0.14);color:var(--green)}
+.cn3{background:rgba(192,91,58,0.1);color:var(--terra)}
+.cn4{background:rgba(192,91,58,0.17);color:var(--terra)}
+.cn5{background:rgba(27,67,50,0.22);color:var(--green)}
+.comp-header-text{flex:1}
+.comp-cat{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.2rem}
+.comp-name{font-size:1rem;font-weight:600;color:var(--charcoal);line-height:1.3}
+.comp-project{font-size:0.82rem;color:var(--terra);font-weight:500;margin-top:0.2rem}
+.comp-chevron{color:var(--muted);font-size:1.2rem;transition:transform 0.3s;flex-shrink:0}
+.comp-card.open .comp-chevron{transform:rotate(180deg)}
+.comp-body{display:none;padding:0 2rem 2rem 5.5rem;border-top:1px solid var(--cream-dark)}
+.comp-card.open .comp-body{display:block}
+.comp-body-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem}
+.comp-section-title{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.6rem}
+.comp-text{font-size:0.9rem;line-height:1.8;color:var(--charcoal)}
+.comp-badge{display:inline-block;background:rgba(27,67,50,0.07);color:var(--green-mid);border:1px solid rgba(27,67,50,0.15);font-size:0.72rem;padding:0.25rem 0.65rem;border-radius:3px;margin:0.25rem 0.2rem 0;font-weight:500}
+.diff-atout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.5rem}
+.diff-block{background:var(--cream-dark);padding:0.75rem 1rem;border-radius:4px;border-left:3px solid}
+.diff-block.diff{border-color:#C05B3A}
+.diff-block.atout{border-color:var(--green-light)}
+.diff-block-title{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-bottom:0.3rem}
+.diff-block.diff .diff-block-title{color:var(--terra)}
+.diff-block.atout .diff-block-title{color:var(--green-mid)}
+.diff-block p{font-size:0.83rem;color:var(--charcoal);line-height:1.6}
+.comp-badge-commune{display:inline-block;background:rgba(82,183,136,0.12);color:var(--green-mid);border:1px solid rgba(82,183,136,0.3);font-size:0.68rem;padding:0.2rem 0.55rem;border-radius:3px;margin-left:0.5rem;vertical-align:middle;font-weight:500;letter-spacing:0.04em}
+
+/* TRANSVERSALES */
+#transversales{background:var(--cream)}
+.trans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.trans-card{background:#fff;border:1px solid var(--sand);border-radius:8px;padding:2rem;position:relative;overflow:hidden}
+.trans-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.trans-card:nth-child(1)::before{background:var(--green)}
+.trans-card:nth-child(2)::before{background:var(--terra)}
+.trans-card:nth-child(3)::before{background:var(--green-light)}
+.trans-icon{width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.4rem}
+.ti1{background:rgba(27,67,50,0.08)}
+.ti2{background:rgba(192,91,58,0.08)}
+.ti3{background:rgba(82,183,136,0.12)}
+.trans-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--charcoal);margin-bottom:0.5rem}
+.trans-proof{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:0.75rem}
+.trans-text{font-size:0.9rem;color:var(--muted);line-height:1.8}
+
+/* PROJET PRO */
+#projet{background:var(--green);color:#fff}
+#projet .section-title{color:#fff}
+#projet .section-tag{color:var(--green-light)}
+.projet-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem}
+.projet-text{font-size:1.05rem;color:rgba(255,255,255,0.75);line-height:1.9}
+.projet-text p+p{margin-top:1rem}
+.projet-aspirations{display:grid;gap:1rem;margin-top:2rem}
+.aspi{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:1rem}
+.aspi-dot{width:8px;height:8px;border-radius:50%;background:var(--green-light);flex-shrink:0;margin-top:0.5rem}
+.aspi-text{font-size:0.92rem;color:rgba(255,255,255,0.7);line-height:1.7}
+.aspi-text strong{color:#fff;font-weight:500;display:block;margin-bottom:0.2rem}
+.projet-quote{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:2.5rem;position:relative}
+.projet-quote::before{content:'"';font-family:'Playfair Display',serif;font-size:6rem;color:rgba(82,183,136,0.2);position:absolute;top:-1rem;left:1.5rem;line-height:1}
+.quote-text{font-family:'Playfair Display',serif;font-size:1.25rem;font-style:italic;color:rgba(255,255,255,0.85);line-height:1.7;position:relative;z-index:1}
+.quote-author{margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,255,255,0.5);padding:3rem;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff}
+.footer-logo span{color:var(--green-light)}
+.footer-info{font-size:0.82rem;text-align:right;line-height:1.8}
+.footer-info a{color:var(--green-light);text-decoration:none}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.6s,transform 0.6s}
+.fade-in.visible{opacity:1;transform:none}
+
+/* ===================== MODE ÉDITION ===================== */
+#edit-fab{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--green);color:#fff;border:none;border-radius:50px;padding:0.75rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.25);display:flex;align-items:center;gap:0.6rem;transition:all 0.2s}
+#edit-fab:hover{background:var(--green-mid);transform:translateY(-2px)}
+#edit-fab.active{background:var(--terra)}
+#edit-fab.active:hover{background:var(--terra-light)}
+#edit-bar{position:fixed;top:64px;left:0;right:0;z-index:99;background:rgba(192,91,58,0.96);backdrop-filter:blur(8px);padding:0.6rem 2rem;display:none;align-items:center;justify-content:space-between;gap:1rem;font-size:0.82rem;color:#fff}
+#edit-bar.visible{display:flex}
+#edit-bar strong{font-weight:600}
+.edit-bar-actions{display:flex;gap:0.75rem}
+.edit-bar-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:0.35rem 0.9rem;border-radius:4px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.edit-bar-btn:hover{background:rgba(255,255,255,0.25)}
+.edit-bar-btn.danger{background:rgba(255,255,255,0.08)}
+
+/* Styles appliqués aux éléments éditables */
+body.edit-mode [contenteditable="true"]{outline:2px dashed rgba(192,91,58,0.5);outline-offset:2px;border-radius:2px;cursor:text;min-height:1em;transition:outline 0.15s}
+body.edit-mode [contenteditable="true"]:hover{outline-color:rgba(192,91,58,0.9);background:rgba(192,91,58,0.04)}
+body.edit-mode [contenteditable="true"]:focus{outline:2px solid var(--terra);background:rgba(192,91,58,0.06)}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-visual{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .timeline::before{left:0}
+  .timeline-item.left{text-align:left;padding-left:2rem;padding-right:0}
+  .timeline-item.left::after,.timeline-item.right::after{left:-6px;right:auto}
+  .comp-intro{grid-template-columns:1fr}
+  .comp-body-grid{grid-template-columns:1fr}
+  .diff-atout{grid-template-columns:1fr}
+  .trans-grid{grid-template-columns:1fr}
+  .projet-inner{grid-template-columns:1fr}
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  footer{flex-direction:column;gap:1.5rem;text-align:center}
+  .footer-info{text-align:center}
+  #edit-fab{bottom:1rem;right:1rem;padding:0.65rem 1.1rem;font-size:0.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- BOUTON MODE ÉDITION -->
+<button id="edit-fab" onclick="toggleEditMode()" title="Activer le mode édition pour modifier le texte directement">
+  <span id="edit-fab-icon">✏️</span>
+  <span id="edit-fab-label">Mode édition</span>
+</button>
+
+<!-- BARRE D'ÉDITION -->
+<div id="edit-bar">
+  <div><strong>✏️ Mode édition activé</strong> — Cliquez sur n'importe quel texte pour le modifier</div>
+  <div class="edit-bar-actions">
+    <button class="edit-bar-btn" onclick="saveContent()">💾 Sauvegarder</button>
+    <button class="edit-bar-btn danger" onclick="resetContent()">↺ Réinitialiser</button>
+    <button class="edit-bar-btn" onclick="toggleEditMode()">✕ Quitter l'édition</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<!--== SECTION : NAVIGATION ==-->
+<nav>
+  <a class="nav-logo" href="#hero">Maël <span>Nolent</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#transversales">Soft Skills</a></li>
+    <li><a href="#projet">Projet pro</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:mael.nolent@etudiant.unicaen.fr">Contact</a>
+</nav>
+
+<!-- HERO -->
+<!--== SECTION : HERO (titre principal) ==-->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-tag" data-editable>BUT Carrières Sociales — Parcours VTD</div>
+      <h1>Maël<br><em data-editable>Nolent</em></h1>
+      <p class="hero-sub" data-editable>Étudiant en 3ème année à l'IUT Grand Ouest Normandie, pôle d'Alençon. Passionné par les politiques publiques de l'habitat, les dynamiques territoriales et la transition des villes.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#competences">Voir mes compétences</a>
+        <a class="btn-outline" href="#parcours">Mon parcours</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-editable>3</span>
+          <span class="stat-label" data-editable>Stages réalisés</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-editable>5</span>
+          <span class="stat-label" data-editable>Compétences validées</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-editable>3</span>
+          <span class="stat-label" data-editable>Ans de formation</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <!-- Remplacer MN par <img src="votre-photo.jpg" alt="Maël Nolent"> -->
+          MN
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<!--== SECTION : À PROPOS ==-->
+<section id="about">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-tag">Présentation</p>
+      <h2 class="section-title">Qui suis-je ?</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo fade-in">
+        <div class="about-photo-placeholder">MN</div>
+        <!-- Pour ajouter votre photo : supprimez le div ci-dessus et ajoutez : <img src="photo.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> -->
+        <div class="photo-caption" data-editable>IUT GON Alençon · BUT3 VTD</div>
+      </div>
+      <div class="about-content fade-in">
+        <p class="section-tag">À propos de moi</p>
+        <h2 class="section-title">Analyser. Diagnostiquer.<br>Conduire.</h2>
+        <div class="about-bio">
+          <p data-editable>Étudiant en troisième année de B.U.T. Carrières Sociales, parcours Villes et Territoires Durables à l'IUT Grand Ouest Normandie, pôle d'Alençon, je me suis progressivement spécialisé dans les politiques publiques de l'habitat et le développement territorial durable.</p>
+          <p data-editable>Mon stage stratégique au sein de la <strong>Communauté Urbaine d'Alençon</strong> m'a permis de contribuer à l'élaboration d'un Programme Local de l'Habitat (PLH), en conduisant une analyse approfondie de la vacance logement à partir des données RP2022 et de l'outil LOVAC/ZLV. Cette expérience, au croisement de la donnée territoriale et de la politique publique, a consolidé ma vocation pour les métiers de l'urbanisme et de l'aménagement.</p>
+          <p data-editable>Au fil de mes formations et de mes stages — au CAUE de la Sarthe, à Laigné-Saint-Gervais, puis à la CUA — j'ai développé des compétences solides en diagnostic territorial, en animation participative et en conduite de projets à destination d'acteurs institutionnels variés.</p>
+        </div>
+        <div class="about-tags">
+          <span class="tag" data-editable>Diagnostic territorial</span>
+          <span class="tag" data-editable>Politique de l'habitat</span>
+          <span class="tag" data-editable>Données INSEE / RP2022</span>
+          <span class="tag" data-editable>Urbanisme</span>
+          <span class="tag tag-terra" data-editable>PLH · PLUi · SCoT</span>
+          <span class="tag tag-terra" data-editable>LOVAC / ZLV</span>
+          <span class="tag" data-editable>Animation participative</span>
+          <span class="tag" data-editable>Cartographie</span>
+          <span class="tag" data-editable>Mémoire de recherche</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<!--== SECTION : PARCOURS ACADÉMIQUE ET PROFESSIONNEL ==-->
+<section id="parcours">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-tag">Académique &amp; Professionnel</p>
+      <h2 class="section-title">Mon parcours</h2>
+      <p class="section-lead" style="color:rgba(255,255,255,0.55)" data-editable>Une formation en trois ans articulée autour de situations professionnelles concrètes, de stages progressifs et d'un ancrage dans les enjeux territoriaux contemporains.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item left fade-in">
+        <div class="tl-date" data-editable>2023 — 2026</div>
+        <div class="tl-title" data-editable>B.U.T. Carrières Sociales</div>
+        <div class="tl-sub" data-editable>Parcours Villes et Territoires Durables · IUT GON Alençon</div>
+        <div class="tl-desc" data-editable>Formation en 3 ans articulée autour de 5 compétences clés : concevoir des interventions, construire des partenariats, élaborer des diagnostics, communiquer avec les acteurs et conduire des projets de transition territoriale.</div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="tl-date" data-editable>Depuis Janv. 2026</div>
+        <div class="tl-title" data-editable>Stage stratégique — CUA Alençon</div>
+        <div class="tl-sub" data-editable>Communauté Urbaine d'Alençon (EPCI)</div>
+        <div class="tl-desc" data-editable>Contribution à l'élaboration du Programme Local de l'Habitat : analyse de la vacance logement via LOVAC/ZLV, traitement des données RP2022, production de diagnostics cartographiés et de paragraphes analytiques pour le document de PLH.</div>
+      </div>
+
+      <div class="timeline-item left fade-in">
+        <div class="tl-date" data-editable>2025</div>
+        <div class="tl-title" data-editable>Semestre 5 &amp; 6 — Projets tutorés VTD</div>
+        <div class="tl-sub" data-editable>IUT GON Alençon</div>
+        <div class="tl-desc" data-editable>Réalisation de SAé pluridisciplinaires : diagnostic QPV (Les Sablons, Le Mans), atelier participatif, newsletter adaptation climatique, mémoire de recherche sur le bâti de la reconstruction havraise et projet d'aménagement de l'Arbre Martin.</div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="tl-date" data-editable>2024</div>
+        <div class="tl-title" data-editable>Stage — Laigné-Saint-Gervais</div>
+        <div class="tl-sub" data-editable>Collectivité locale · Sarthe</div>
+        <div class="tl-desc" data-editable>Missions de développement territorial et d'accompagnement de projets dans une commune rurale, mobilisant des approches de participation habitante et d'animation locale.</div>
+      </div>
+
+      <div class="timeline-item left fade-in">
+        <div class="tl-date" data-editable>2023</div>
+        <div class="tl-title" data-editable>Stage — CAUE de la Sarthe</div>
+        <div class="tl-sub" data-editable>Conseil d'Architecture, d'Urbanisme et de l'Environnement</div>
+        <div class="tl-desc" data-editable>Première immersion dans le monde des professionnels du cadre bâti et de l'environnement, avec une découverte des missions de conseil architectural et de sensibilisation au territoire.</div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="tl-date" data-editable>2023</div>
+        <div class="tl-title" data-editable>Baccalauréat</div>
+        <div class="tl-sub" data-editable>À compléter — votre lycée et vos spécialités</div>
+        <div class="tl-desc" data-editable>Obtention du baccalauréat et intégration en première année de B.U.T. Carrières Sociales à l'IUT Grand Ouest Normandie, pôle d'Alençon.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<!--== SECTION : 5 COMPÉTENCES (cliquer pour développer) ==-->
+<section id="competences">
+  <div class="container">
+    <div class="comp-intro fade-in">
+      <div>
+        <p class="section-tag">5 Compétences · 5 Projets</p>
+        <h2 class="section-title">Mes compétences<br>en action</h2>
+      </div>
+      <p class="section-lead" data-editable>Chaque compétence du B.U.T. CS VTD est illustrée par une preuve concrète, choisie pour sa pertinence et décrite selon une démarche réflexive : contexte, méthode, difficultés rencontrées et apports.</p>
+    </div>
+
+    <div class="comp-cards fade-in">
+
+      <!-- C1 -->
+      <div class="comp-card" onclick="toggle(this)">
+        <div class="comp-header">
+          <div class="comp-num cn1">1</div>
+          <div class="comp-header-text">
+            <div class="comp-cat">Commune <span class="comp-badge-commune">C1</span></div>
+            <div class="comp-name" data-editable>Concevoir des interventions adaptées aux enjeux de la société</div>
+            <div class="comp-project" data-editable>📄 Mémoire — Vieillissement du bâti de la reconstruction au Havre</div>
+          </div>
+          <div class="comp-chevron">▾</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-body-grid">
+            <div>
+              <p class="comp-section-title">Contexte &amp; consigne</p>
+              <p class="comp-text" data-editable>Dans le cadre du Livrable 3 du mémoire BUT3, j'ai conduit une recherche sur les pratiques et perceptions des habitants du quartier Perret du Havre — inscrit au Patrimoine Mondial de l'UNESCO — face au vieillissement de leur bâti d'après-guerre. La problématique centrale : <em>comment les représentations habitantes évoluent-elles face aux défis du bâti vieillissant ?</em></p>
+              <div style="margin-top:1rem">
+                <span class="comp-badge" data-editable>Méthode qualitative</span>
+                <span class="comp-badge" data-editable>Entretiens semi-directifs</span>
+                <span class="comp-badge" data-editable>État de l'art</span>
+                <span class="comp-badge" data-editable>RP2022 / Cerema</span>
+              </div>
+            </div>
+            <div>
+              <p class="comp-section-title">Démarche &amp; contribution</p>
+              <p class="comp-text" data-editable>Construction d'un état de l'art structuré en trois axes (histoire et mémoire, vieillissement technique, dimensions sociales). Élaboration d'outils d'enquête (grille d'entretien), conduite de 4 entretiens avec des habitants, retranscription et premières analyses thématiques. Production d'un plan de mémoire en 3 parties et 6 chapitres, soumis à validation.</p>
+            </div>
+          </div>
+          <div class="diff-atout" style="margin-top:1.5rem">
+            <div class="diff-block diff">
+              <div class="diff-block-title">Difficulté rencontrée</div>
+              <p data-editable>Accès difficile aux acteurs institutionnels ; complexité à articuler les dimensions techniques du béton armé avec les perceptions subjectives des habitants, deux registres de discours très différents.</p>
+            </div>
+            <div class="diff-block atout">
+              <div class="diff-block-title">Atout / Résultat</div>
+              <p data-editable>Posture réflexive et critique maîtrisée ; capacité à croiser sources documentaires (ICOMOS, Cerema, Mémoires de béton) et matériaux empiriques pour produire une analyse rigoureuse et nuancée.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C2 -->
+      <div class="comp-card" onclick="toggle(this)">
+        <div class="comp-header">
+          <div class="comp-num cn2">2</div>
+          <div class="comp-header-text">
+            <div class="comp-cat">Commune <span class="comp-badge-commune">C2</span></div>
+            <div class="comp-name" data-editable>Construire des dynamiques partenariales</div>
+            <div class="comp-project" data-editable>📊 Newsletter &amp; réunion d'acteurs — Adaptation au changement climatique</div>
+          </div>
+          <div class="comp-chevron">▾</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-body-grid">
+            <div>
+              <p class="comp-section-title">Contexte &amp; consigne</p>
+              <p class="comp-text" data-editable>Dans le cadre d'une SAé S6 sur les dynamiques partenariales, notre groupe a conçu un dispositif complet — newsletter professionnelle + réunion d'acteurs — destiné à des professionnels déjà engagés dans les politiques d'adaptation climatique, mais confrontés à une fatigue informationnelle et à un sentiment d'impuissance.</p>
+              <div style="margin-top:1rem">
+                <span class="comp-badge" data-editable>Ciblage d'acteurs</span>
+                <span class="comp-badge" data-editable>Conception de dispositif</span>
+                <span class="comp-badge" data-editable>Veille réglementaire</span>
+                <span class="comp-badge" data-editable>Animation de réunion</span>
+              </div>
+            </div>
+            <div>
+              <p class="comp-section-title">Démarche &amp; contribution</p>
+              <p class="comp-text" data-editable>Identification du problème (dispersion de l'information, biais cognitifs, manque de retours d'expériences territoriaux). Conception d'une newsletter structurée autour de 3 enjeux clés. Préparation d'une réunion de présentation avec ateliers. Présentation du parcours global d'accompagnement et analyse des obstacles à la mobilisation (framing, biais de normalisation).</p>
+            </div>
+          </div>
+          <div class="diff-atout" style="margin-top:1.5rem">
+            <div class="diff-block diff">
+              <div class="diff-block-title">Difficulté rencontrée</div>
+              <p data-editable>Difficulté à cibler des acteurs « déjà convaincus » sans tomber dans la redondance informative ; conception d'un dispositif qui maintienne l'engagement sur la durée, au-delà de la réunion ponctuelle.</p>
+            </div>
+            <div class="diff-block atout">
+              <div class="diff-block-title">Atout / Résultat</div>
+              <p data-editable>Conception d'une architecture partenariale cohérente (newsletter + réunion + ateliers + suivi) ; appropriation des biais cognitifs pour mieux formuler les messages et maximiser l'adhésion des professionnels.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C3 -->
+      <div class="comp-card" onclick="toggle(this)">
+        <div class="comp-header">
+          <div class="comp-num cn3">3</div>
+          <div class="comp-header-text">
+            <div class="comp-cat">Spécifique VTD</div>
+            <div class="comp-name" data-editable>Élaborer des diagnostics de territoires</div>
+            <div class="comp-project" data-editable>🗺️ Poster scientifique — Les Sablons, cohésion sociale et cadre de vie (Le Mans)</div>
+          </div>
+          <div class="comp-chevron">▾</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-body-grid">
+            <div>
+              <p class="comp-section-title">Contexte &amp; consigne</p>
+              <p class="comp-text" data-editable>Dans le cadre d'un atelier de 3 jours au Mans, notre groupe a conduit un diagnostic du quartier prioritaire des Sablons – Bords de l'Huisne (10 394 hab., 62% sous le seuil de pauvreté). Problématique : <em>Comment l'action culturelle et les politiques de cohésion sociale contribuent-elles à améliorer la qualité de vie et le vivre-ensemble ?</em></p>
+              <div style="margin-top:1rem">
+                <span class="comp-badge" data-editable>Entretiens semi-directifs</span>
+                <span class="comp-badge" data-editable>Terrain QPV</span>
+                <span class="comp-badge" data-editable>Acteurs associatifs</span>
+                <span class="comp-badge" data-editable>Méthode qualitative</span>
+                <span class="comp-badge" data-editable>Restitution poster</span>
+              </div>
+            </div>
+            <div>
+              <p class="comp-section-title">Démarche &amp; contribution</p>
+              <p class="comp-text" data-editable>Enquête menée auprès d'habitants aux profils variés (anciens, récents, usagers) et d'acteurs institutionnels et associatifs (ESPAL, Centre Social Kaléidoscope, élu Le Mans Métropole). Analyse qualitative croisant perceptions habitantes et actions des structures culturelles. Restitution sous forme d'un poster scientifique structuré (contexte, méthodologie, résultats, conclusion).</p>
+            </div>
+          </div>
+          <div class="diff-atout" style="margin-top:1.5rem">
+            <div class="diff-block diff">
+              <div class="diff-block-title">Difficulté rencontrée</div>
+              <p data-editable>Stigmatisation du quartier rendant l'accès difficile à certains habitants ; gestion du temps contraint (3 jours) pour couvrir la diversité des acteurs et des perceptions.</p>
+            </div>
+            <div class="diff-block atout">
+              <div class="diff-block-title">Atout / Résultat</div>
+              <p data-editable>Capacité d'adaptation au terrain complexe et à des publics diversifiés ; production d'une restitution claire et argumentée sous forme de poster académique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C4 -->
+      <div class="comp-card" onclick="toggle(this)">
+        <div class="comp-header">
+          <div class="comp-num cn4">4</div>
+          <div class="comp-header-text">
+            <div class="comp-cat">Spécifique VTD</div>
+            <div class="comp-name" data-editable>Communiquer avec les publics et les acteurs territoriaux</div>
+            <div class="comp-project" data-editable>🎲 Atelier participatif — Jeu des priorités : aménager un quartier prioritaire</div>
+          </div>
+          <div class="comp-chevron">▾</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-body-grid">
+            <div>
+              <p class="comp-section-title">Contexte &amp; consigne</p>
+              <p class="comp-text" data-editable>En lieu d'une table ronde initialement prévue (qui n'a pu être organisée faute de réponse des acteurs), notre groupe a conçu et animé un atelier participatif innovant : un jeu de rôle budgétaire où les participants incarnent des élus devant prioriser des actions pour un QPV avec un budget limité d'un million d'euros.</p>
+              <div style="margin-top:1rem">
+                <span class="comp-badge" data-editable>Conception d'atelier</span>
+                <span class="comp-badge" data-editable>Animation participative</span>
+                <span class="comp-badge" data-editable>Jeu de rôle</span>
+                <span class="comp-badge" data-editable>Médiation territoriale</span>
+                <span class="comp-badge" data-editable>QPV · Politique de la Ville</span>
+              </div>
+            </div>
+            <div>
+              <p class="comp-section-title">Démarche &amp; contribution</p>
+              <p class="comp-text" data-editable>Conception du dispositif (scénario, contraintes budgétaires, liste d'actions avec temporalité et coûts). Animation en groupes de 5 personnes avec consignes de justification des choix. Introduction via un brise-glace de type enquête participative pour mettre en dynamique la réflexion collective. Débriefing final mettant en évidence les tensions entre objectifs d'aménagement.</p>
+            </div>
+          </div>
+          <div class="diff-atout" style="margin-top:1.5rem">
+            <div class="diff-block diff">
+              <div class="diff-block-title">Difficulté rencontrée</div>
+              <p data-editable>Adaptation rapide après l'échec à mobiliser des acteurs pour une table ronde ; maintenir l'engagement des participants sur la durée et gérer des dynamiques de groupe parfois divergentes.</p>
+            </div>
+            <div class="diff-block atout">
+              <div class="diff-block-title">Atout / Résultat</div>
+              <p data-editable>Capacité de rebond et de créativité face à une contrainte imprévue ; maîtrise des techniques d'animation participative et pédagogique ; atelier ayant favorisé des échanges riches sur les conflits d'usages en QPV.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C5 — L'ARBRE MARTIN -->
+      <div class="comp-card" onclick="toggle(this)">
+        <div class="comp-header">
+          <div class="comp-num cn5">5</div>
+          <div class="comp-header-text">
+            <div class="comp-cat">Spécifique VTD</div>
+            <div class="comp-name" data-editable>Conduire des projets pour des territoires en transition</div>
+            <div class="comp-project" data-editable>🌳 Projet L'Arbre Martin — Réhabilitation d'un corps de ferme en logements saisonniers (Bavent, Calvados)</div>
+          </div>
+          <div class="comp-chevron">▾</div>
+        </div>
+        <div class="comp-body">
+          <div class="comp-body-grid">
+            <div>
+              <p class="comp-section-title">Contexte &amp; consigne</p>
+              <p class="comp-text" data-editable>Dans le cadre d'une SAé BUT3 VTD, notre groupe a conduit un projet complet d'aménagement sur le territoire de la Normandie Cabourg Pays d'Auge (NCPA). Face à une demande élevée en travailleurs saisonniers (4× la population l'été) et à une offre de logements abordables très limitée (>50% de résidences secondaires), nous avons proposé la transformation d'un ancien corps de ferme sous-utilisé à Bavent en espace bifonctionnel dédié au logement saisonnier.</p>
+              <div style="margin-top:1rem">
+                <span class="comp-badge" data-editable>Diagnostic territorial</span>
+                <span class="comp-badge" data-editable>Analyse PLU / OAP</span>
+                <span class="comp-badge" data-editable>Analyse paysagère</span>
+                <span class="comp-badge" data-editable>FFOM</span>
+                <span class="comp-badge" data-editable>Projet d'aménagement</span>
+                <span class="comp-badge" data-editable>Visualisation 3D</span>
+                <span class="comp-badge" data-editable>Budget prévisionnel</span>
+              </div>
+            </div>
+            <div>
+              <p class="comp-section-title">Démarche &amp; contribution</p>
+              <p class="comp-text" data-editable>Phase 1 — Diagnostic complet : analyse démographique (NCPA, 33 000 hab. → 132 000 l'été), analyse réglementaire du PLU de Bavent (zone 1AUz), analyse paysagère et architecturale du corps de ferme en U (maison R+1, ailes de garages, grange), bilan FFOM. Phase 2 — Conception du projet : réhabilitation de la maison en colocation 6 chambres, transformation des garages en 10 studios de 25m², création d'une terrasse bioclimatique sur la dalle de la grange démolie, aménagements paysagers (haies bocagères, mobilités douces, îlots de fraîcheur). Phase 3 — Restitution : plans de masse, palette de matériaux, visualisations 3D avant/après, budget prévisionnel de 1,4 M€.</p>
+            </div>
+          </div>
+          <div class="diff-atout" style="margin-top:1.5rem">
+            <div class="diff-block diff">
+              <div class="diff-block-title">Difficulté rencontrée</div>
+              <p data-editable>Contrainte réglementaire majeure : le terrain est classé en zone 1AUz du PLU (activités économiques), ce qui impose des adaptations juridiques pour le projet résidentiel. Présence d'amiante dans la grange et risque de zones humides (nappe phréatique à moins d'1 m) nécessitant des mesures spécifiques.</p>
+            </div>
+            <div class="diff-block atout">
+              <div class="diff-block-title">Atout / Résultat</div>
+              <p data-editable>Projet conduit de bout en bout : du diagnostic territorial jusqu'au budget prévisionnel, en passant par la conception architecturale et paysagère. Approche durable intégrée (mobilités douces, gestion de l'eau, biodiversité bocagère) ; fonctionnement bifonctionnel innovant (saisonniers l'été, alternants/stagiaires l'hiver) garantissant une occupation continue du site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES TRANSVERSALES -->
+<!--== SECTION : 3 SOFT SKILLS ==-->
+<section id="transversales">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-tag">Soft Skills</p>
+      <h2 class="section-title">3 Compétences transversales</h2>
+      <p class="section-lead" data-editable>Au-delà des compétences techniques liées à ma formation, j'ai développé des savoir-être qui guident ma façon de travailler et d'interagir avec mes interlocuteurs.</p>
+    </div>
+    <div class="trans-grid">
+
+      <div class="trans-card fade-in">
+        <div class="trans-icon ti1">📊</div>
+        <div class="trans-title" data-editable>Maîtrise des outils numériques et de la donnée</div>
+        <div class="trans-proof" data-editable>Preuve · Stage CUA Alençon</div>
+        <p class="trans-text" data-editable>Au cours de mon stage, j'ai travaillé en autonomie avec des bases de données complexes (RP2022, LOVAC, DVF+), produit des tableaux de bord Excel et des visualisations de données, et rédigé des paragraphes analytiques directement intégrés dans un document de PLH. Cette maîtrise numérique m'a permis d'être immédiatement opérationnel dans un environnement institutionnel professionnel.</p>
+      </div>
+
+      <div class="trans-card fade-in">
+        <div class="trans-icon ti2">🤝</div>
+        <div class="trans-title" data-editable>Travail en équipe et coopération</div>
+        <div class="trans-proof" data-editable>Preuve · Projets collectifs (Les Sablons, Arbre Martin, Grand Quevilly)</div>
+        <p class="trans-text" data-editable>L'ensemble de mes SAé s'est réalisé en groupes constitués dans des configurations changeantes. Que ce soit pour organiser un terrain de 3 jours au Mans, piloter un projet d'aménagement de 1,4 M€ ou répondre à une candidature fictive pour un bureau d'études, j'ai appris à coordonner les contributions de chacun, à gérer les désaccords et à maintenir un cap collectif cohérent face aux imprévus.</p>
+      </div>
+
+      <div class="trans-card fade-in">
+        <div class="trans-icon ti3">✍️</div>
+        <div class="trans-title" data-editable>Expression professionnelle écrite &amp; orale</div>
+        <div class="trans-proof" data-editable>Preuve · Mémoire (Le Havre) + présentations SAé</div>
+        <p class="trans-text" data-editable>La rédaction du mémoire de recherche (état de l'art structuré, retranscription d'entretiens, analyses thématiques) m'a contraint à une rigueur rédactionnelle élevée avec un registre académique soutenu. Parallèlement, les nombreuses présentations orales en SAé (analyse transactionnelle, newsletter, atelier participatif) m'ont permis de développer une communication claire, structurée et adaptée au public.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJET PROFESSIONNEL -->
+<!--== SECTION : PROJET PROFESSIONNEL ==-->
+<section id="projet">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-tag">Perspectives</p>
+      <h2 class="section-title">Mon projet professionnel</h2>
+    </div>
+    <div class="projet-inner">
+      <div class="fade-in">
+        <div class="projet-text">
+          <p data-editable>À l'issue de mon B.U.T. Carrières Sociales VTD, je souhaite approfondir mes compétences en matière de politiques publiques de l'habitat et d'aménagement du territoire, dans un double objectif : contribuer à des projets de transition territoriale concrets et développer une expertise en analyse de la donnée au service des collectivités.</p>
+          <p data-editable>Mon expérience à la CUA d'Alençon m'a confirmé que le diagnostic territorial — et en particulier l'analyse de la vacance et des dynamiques résidentielles — est un enjeu central pour de nombreuses collectivités. C'est dans cet espace, entre la donnée et la politique publique, que je veux exercer.</p>
+        </div>
+        <div class="projet-aspirations">
+          <div class="aspi">
+            <div class="aspi-dot"></div>
+            <div class="aspi-text"><strong data-editable>Poursuite d'études en master</strong><span data-editable>Urbanisme, aménagement du territoire ou politiques publiques (ex. Master Urbanisme &amp; Aménagement, Master Habitat et Développement Durable)</span></div>
+          </div>
+          <div class="aspi">
+            <div class="aspi-dot"></div>
+            <div class="aspi-text"><strong data-editable>Intégration dans un bureau d'études ou une collectivité</strong><span data-editable>Chargé d'études en planification (PLH, PLUi, SCoT), diagnostic territorial, accompagnement de projets de transition</span></div>
+          </div>
+          <div class="aspi">
+            <div class="aspi-dot"></div>
+            <div class="aspi-text"><strong data-editable>Domaines de prédilection</strong><span data-editable>Politique de l'habitat, vacance logement, quartiers prioritaires, transition énergétique du parc résidentiel</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="projet-quote fade-in">
+        <p class="quote-text" data-editable>« Le territoire n'est pas un décor neutre. Il est le produit d'histoires, de décisions et de vies. Mon rôle est d'aider à le lire, à le comprendre, et à orienter les politiques qui le transforment. »</p>
+        <div class="quote-author" data-editable>Maël Nolent · BUT3 CS VTD · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!--== SECTION : FOOTER ==-->
+<footer>
+  <div class="footer-logo">Maël <span>Nolent</span></div>
+  <div class="footer-info">
+    <div data-editable>BUT3 Carrières Sociales — Parcours Villes et Territoires Durables</div>
+    <div data-editable>IUT Grand Ouest Normandie, pôle d'Alençon · 2025–2026</div>
+    <div><a href="mailto:mael.nolent@etudiant.unicaen.fr" data-editable>mael.nolent@etudiant.unicaen.fr</a></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   MODE ÉDITION — toutes les zones [data-editable] deviennent
+   modifiables au clic. Les modifications sont sauvegardées
+   dans localStorage et rechargées à chaque visite.
+   ============================================================ */
+
+const STORAGE_KEY = 'portfolio_mael_content';
+let editMode = false;
+
+function getEditableElements() {
+  return document.querySelectorAll('[data-editable]');
+}
+
+function saveContent() {
+  const data = {};
+  getEditableElements().forEach((el, i) => {
+    data[i] = el.innerHTML;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  showToast('✅ Modifications sauvegardées !');
+}
+
+function loadContent() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return;
+  try {
+    const data = JSON.parse(saved);
+    getEditableElements().forEach((el, i) => {
+      if (data[i] !== undefined) el.innerHTML = data[i];
+    });
+  } catch(e) {}
+}
+
+function resetContent() {
+  if (!confirm('Réinitialiser toutes les modifications ? Le contenu original sera restauré.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  showToast('↺ Contenu réinitialisé — rechargement...');
+  setTimeout(() => location.reload(), 1000);
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  const fab = document.getElementById('edit-fab');
+  const bar = document.getElementById('edit-bar');
+  const label = document.getElementById('edit-fab-label');
+  const icon = document.getElementById('edit-fab-icon');
+
+  if (editMode) {
+    document.body.classList.add('edit-mode');
+    getEditableElements().forEach(el => {
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'false');
+    });
+    fab.classList.add('active');
+    bar.classList.add('visible');
+    label.textContent = 'Quitter l\'édition';
+    icon.textContent = '✕';
+    showToast('✏️ Mode édition activé — cliquez sur le texte pour modifier');
+  } else {
+    document.body.classList.remove('edit-mode');
+    getEditableElements().forEach(el => {
+      el.removeAttribute('contenteditable');
+    });
+    fab.classList.remove('active');
+    bar.classList.remove('visible');
+    label.textContent = 'Mode édition';
+    icon.textContent = '✏️';
+    saveContent();
+  }
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);background:#1B4332;color:#fff;padding:0.65rem 1.5rem;border-radius:50px;font-size:0.85rem;font-weight:500;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:opacity 0.4s;white-space:nowrap';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 2500);
+}
+
+/* Sauvegarde auto toutes les 30 secondes en mode édition */
+setInterval(() => { if (editMode) saveContent(); }, 30000);
+
+/* Accordéon compétences */
+function toggle(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.comp-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+/* Empêche le clic sur l'accordéon quand on est en mode édition */
+document.querySelectorAll('.comp-card').forEach(card => {
+  card.addEventListener('click', function(e) {
+    if (editMode && e.target.hasAttribute('contenteditable')) {
+      e.stopPropagation();
+    }
+  });
+});
+
+/* Animations au scroll */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+/* Chargement des sauvegardes */
+loadContent();
+</script>
+</body>
+</html>
